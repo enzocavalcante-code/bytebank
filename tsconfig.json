@@ -1,0 +1,11 @@
+{
+    "compilerOptions":{
+        "target": "es2022", //para abrir em navegadores mude o es
+        "rootDir": "./src", //pasta onde estão os arquivos TS
+        "outDir": "./dist/js/", //caminho de onde o TS vai compilar em tal pasta
+        "noEmitOnError": true //toda vez que identificar um erro não ira criar um arquivo JS de erro, arquivo final apenas sem erros
+    },
+    "include":[//procura os arquivos TS pra compilar dentro da pasta src e jogar na pasta dist/js(destino, outDir)
+        "./src/**/*" 
+    ]
+}
