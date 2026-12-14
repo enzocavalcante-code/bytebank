@@ -1,11 +1,4 @@
-var saldo = 3000;
-
-var elementoSaldo = document.querySelector('.saldo-valor .valor') as HTMLElement;
-if (elementoSaldo != null){
-        elementoSaldo.textContent = saldo.toString();
-}
-
-var elementoFormulario = document.querySelector('.block-nova-transacao form') as HTMLFormElement;
+const elementoFormulario = document.querySelector('.block-nova-transacao form') as HTMLFormElement;
 elementoFormulario.addEventListener("submit", function(event){
     event.preventDefault();//posta dados sem atualizar a página
     if(!elementoFormulario.checkValidity()){
@@ -17,14 +10,14 @@ elementoFormulario.addEventListener("submit", function(event){
     const inputValor = elementoFormulario.querySelector('#valor') as HTMLInputElement;
     const inputData = elementoFormulario.querySelector('#data') as HTMLInputElement;
 
-    let tipoTransacao: string = inputTipoTransacao.value;
+    let tipoTransacao: TipoTransacao = inputTipoTransacao.value as TipoTransacao;//String vinda precisa ser uma das definidas no TipoTransacao
     let valor: number = inputValor.valueAsNumber;
     let data: Date = new Date (inputData.value);
 
-    if(tipoTransacao == "Depósito"){
+    if(tipoTransacao == TipoTransacao.DEPOSITO){
         saldo += valor;
     }
-    else if (tipoTransacao == "Transferência" || tipoTransacao == "Pagamento de Boleto"){
+    else if (tipoTransacao == TipoTransacao.TRANSFERENCIA|| tipoTransacao == TipoTransacao.PAGAMENTO_BOLETO){
         saldo -=valor;
     }
     else{
@@ -32,9 +25,9 @@ elementoFormulario.addEventListener("submit", function(event){
         return
     }
     
-    elementoSaldo.textContent  = saldo.toString();
+    elementoSaldo.textContent  = formatarMoeda(saldo)//adiciona o R$ na frente após atualizar
 
-    const novaTransacao = {
+    const novaTransacao: Transacao = {//aceita apenas o que tem estipulado no type Transacao em Transacao.ts
         tipoTransacao: tipoTransacao,
         valor: valor,
         data: data,
@@ -43,6 +36,3 @@ elementoFormulario.addEventListener("submit", function(event){
     elementoFormulario.reset();
     
 });
-
-
-
