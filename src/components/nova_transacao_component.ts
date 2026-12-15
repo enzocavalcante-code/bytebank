@@ -1,3 +1,11 @@
+import { TipoTransacao } from "../types/Tipo_transacao.js";
+
+import { Transacao } from "../types/Transacao.js";
+
+import { atualizarSaldo, getSaldo } from "./saldo_component.js";
+
+
+
 const elementoFormulario = document.querySelector('.block-nova-transacao form') as HTMLFormElement;
 elementoFormulario.addEventListener("submit", function(event){
     event.preventDefault();//posta dados sem atualizar a página
@@ -13,6 +21,7 @@ elementoFormulario.addEventListener("submit", function(event){
     let tipoTransacao: TipoTransacao = inputTipoTransacao.value as TipoTransacao;//String vinda precisa ser uma das definidas no TipoTransacao
     let valor: number = inputValor.valueAsNumber;
     let data: Date = new Date (inputData.value);
+    let saldo: number = getSaldo();
 
     if(tipoTransacao == TipoTransacao.DEPOSITO){
         saldo += valor;
@@ -25,7 +34,7 @@ elementoFormulario.addEventListener("submit", function(event){
         return
     }
     
-    elementoSaldo.textContent  = formatarMoeda(saldo)//adiciona o R$ na frente após atualizar
+    atualizarSaldo(saldo);//adiciona o R$ na frente após atualizar
 
     const novaTransacao: Transacao = {//aceita apenas o que tem estipulado no type Transacao em Transacao.ts
         tipoTransacao: tipoTransacao,
@@ -34,5 +43,4 @@ elementoFormulario.addEventListener("submit", function(event){
     }
     console.log(novaTransacao);
     elementoFormulario.reset();
-    
 });
