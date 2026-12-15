@@ -33,7 +33,9 @@ try
         SaldoComponent.atualizar();
         elementoFormulario.reset();
 }
-catch(erro){
-    alert(erro.message);
-}
+    catch(erro) {
+        alert(erro.message);
+    }
 });
+
+
