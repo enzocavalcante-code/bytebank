@@ -1,27 +1,27 @@
-import { formatarMoeda } from "../utils/formatters.js";
-
+import { formatarMoeda, formatarData } from "../utils/formatters.js";
 import { FormatoData } from "../types/FormatoData.js";
-
-import { formatarData } from "../utils/formatters.js";
-
-let saldo: number = 3000;
+import Conta from "../types/Conta.js";
 
 const elementoSaldo = document.querySelector('.saldo-valor .valor') as HTMLElement;
 const elementoDataAcesso = document.querySelector('.block-saldo time') as HTMLElement;
 
 if(elementoDataAcesso != null){
         const dataAcesso: Date = new Date();
-        elementoDataAcesso.textContent = formatarData(dataAcesso, FormatoData.DIA_SEMANA_DIA_MES_ANO)
+        elementoDataAcesso.textContent = formatarData(Conta.getDataAcesso(), FormatoData.DIA_SEMANA_DIA_MES_ANO)
 }//pt-br deixe apenas a formatação tem que botar tudo
 
-export function getSaldo(): number{
-        return saldo;
+
+renderizarSaldo();
+export function renderizarSaldo(): void{
+        if(elementoSaldo != null){
+                elementoSaldo.textContent = formatarMoeda(Conta.getSaldo());
+        }
+}//atualiza o saldo formatado em moeda 
+
+const SaldoComponent = {
+        atualizar(){
+                renderizarSaldo();
+        }
 }
 
-atualizarSaldo(saldo);
-export function atualizarSaldo(novoSaldo: number): void{
-        saldo = novoSaldo;
-        if (elementoSaldo != null){
-        elementoSaldo.textContent = formatarMoeda(saldo)//adiciona o R$ na frente
-        };
-}//atualiza o saldo
+export default SaldoComponent;
