@@ -2,6 +2,7 @@ import { TipoTransacao } from "../types/Tipo_transacao.js";
 import { Transacao } from "../types/Transacao.js";
 import Conta from "../types/Conta.js";
 import SaldoComponent from "./saldo_component.js";
+import ExtratoComponent from "./extrato_component.js";
 
 
 const elementoFormulario = document.querySelector('.block-nova-transacao form') as HTMLFormElement;
@@ -20,7 +21,7 @@ try
 
         let tipoTransacao: TipoTransacao = inputTipoTransacao.value as TipoTransacao;//String vinda precisa ser uma das definidas no TipoTransacao
         let valor: number = inputValor.valueAsNumber;
-        let data: Date = new Date (inputData.value);
+        let data: Date = new Date (inputData.value = "00:00:00");//para resolver problema de data no JS
         
 
         const novaTransacao: Transacao = {//aceita apenas o que tem estipulado no type Transacao em Transacao.ts
@@ -31,6 +32,7 @@ try
 
         Conta.registrarTransacao(novaTransacao);
         SaldoComponent.atualizar();
+        ExtratoComponent.atualizar();
         elementoFormulario.reset();
 }
     catch(erro) {

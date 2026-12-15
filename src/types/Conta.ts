@@ -71,6 +71,7 @@ const Conta = {
             }
             else if (novaTransacao.tipoTransacao == TipoTransacao.TRANSFERENCIA|| novaTransacao.tipoTransacao == TipoTransacao.PAGAMENTO_BOLETO){
                 debitar(novaTransacao.valor);
+                novaTransacao.valor *= -1;//deixa como valor negativo no extrato
             }
             else{
                 throw new Error("Tipo de transação inválido!");
